@@ -1,6 +1,6 @@
 # 右键管理 · 离线启动器
 
-**[直接下载 RightClickMan-Offline.exe（Windows x64，约 9.4 MB）](https://github.com/LeonIdris/RightClickMan-Offline/releases/latest/download/RightClickMan-Offline.exe)**
+**[直接下载 RightClickMan-Offline.exe（Windows x64，约 9.5 MB）](https://github.com/LeonIdris/RightClickMan-Offline/releases/latest/download/RightClickMan-Offline.exe)**
 
 查看和管理 Windows 资源管理器里的右键菜单。这个非官方单文件工具打包了火绒个人版 6.0.13.6 的右键管理组件及配套规则库，无需安装火绒或 Sandboxie，也无需另行下载规则库。
 
@@ -14,9 +14,15 @@
 ## 使用前请留意
 
 - **兼容性**　已在 Windows 11 x64 上验证菜单列表加载、连续两次启动和正常退出后的清理。尚未实测启用、禁用及恢复菜单项，也未验证其他 Windows 版本。
-- **已有火绒配置**　如果系统中已有火绒的机器级注册表项，启动器会停止，以免覆盖原有配置。请勿为启动此工具删除已有配置。
-- **临时文件**　运行时会在 `Program Files` 下建立专用临时目录，并写入临时注册表路径供原版组件读取规则库。请用窗口右上角的关闭按钮正常退出，以便清理临时文件、路径和网络限制。
 - **离线范围**　启动器通过 Windows 筛选平台阻止本次右键管理进程直接使用 IPv4 和 IPv6 通信，并限制子进程。限制建立失败时不会启动程序。原版组件的网络代码仍保留，限制不覆盖其他系统服务代发的请求。请始终通过下载的单文件启动器运行。
+
+## 多开与升级
+
+不同工具现在可以同时打开，同一工具仍限一个窗口。请先退出旧版，把需要同时使用的工具更新至 v1.1.0。文件粉碎 v1.0.0 可继续使用。
+
+已在本机验证七个窗口同时响应、启动项管理关闭后重开，以及全部正常退出后的清理。请正常关闭窗口，最后退出的工具会清理共享临时目录和注册表路径。检测到不兼容的火绒配置时会停止启动，请保留原配置。
+
+设置和记录可能保存在 %ProgramData%\LocalUtilityData\Shared-v11，旧版设置不会自动迁移。
 
 ## 核对下载
 
@@ -26,10 +32,10 @@
 Get-FileHash .\RightClickMan-Offline.exe -Algorithm SHA256
 ```
 
-v1.0.0 的 SHA-256 为
+v1.1.0 的 SHA-256 为
 
 ```text
-597C4CB9D9E7F70882B77D56A136CD6B9466F385BC483B95240DD54B8DFFE7F2
+508584712AA4849B04B9146A82DF07E58FBF29FC06D85B79981F26C80E10AF07
 ```
 
 [查看发布记录](https://github.com/LeonIdris/RightClickMan-Offline/releases) · [反馈问题](https://github.com/LeonIdris/RightClickMan-Offline/issues)
